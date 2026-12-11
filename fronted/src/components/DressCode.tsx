@@ -3,10 +3,12 @@ import { Shirt,Sparkles,AlertCircle } from 'lucide-react'
 export interface DressCodeTheme {
 
   containerClass: string
-  wrapperClass: string
+  body: string
+
   titleClass: string
-  cardClass: string
-  wrapperCardClass: string
+
+  content: string
+
   iconContainerClass: string
   iconClass: string
   badgeClass: string
@@ -39,16 +41,19 @@ export default function DressCode({
 }: DressCodeProps) {
   return (
     <section className={`${theme.containerClass}`}>
-      <div className={`${theme.wrapperClass}`}>
+      <div className={`${theme.body}`}>
+
+
 
         {/* Título de la sección */}
         <p className={`${theme.titleClass}`}>
           {data.sectionTitle}
         </p>
 
+        <img src="/svg/dressCode.svg" className='w-[85px] h-[85px] place-self-center ' />
+
         {/* Tarjeta de Código de Vestimenta */}
-        <div className={`${theme.cardClass}`}>
-          <div className={`${theme.wrapperCardClass}`}>
+        <div className={`${theme.content}`}>
             {/* Tipo de vestimenta destacada */}
             <span className={`${theme.badgeClass}`}>
               {data.dressCodeType}
@@ -82,7 +87,6 @@ export default function DressCode({
                 <span className={`${theme.warningTextClass}`}>{data.warningNote}</span>
               </div>
             )}
-          </div>
         </div>
       </div>
     </section>

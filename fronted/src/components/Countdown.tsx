@@ -10,15 +10,17 @@ export interface CountDownData {
 }
 export interface CountDownTheme {
 
-  containerClass: string
-  wrapperClass: string
-  wrapperTitleClass: string
-  titleClass: string
-  cardClass: string
-  gridClass: string
-  numberClass: string
-  separatorClass: string
-  labelClass: string
+  componentContainer: string
+  headerContainer: string
+  headerTitleItem: string
+  bgContentContainer: string
+  contentContainer: string
+  contentTitleItem: string
+  contentDateContainer: string
+  contentDateContainerboxes: string
+  contentDateNumbersItem: string
+  contentDateSeparetorItem: string
+  contentDateNumbersLabelItem: string
 
 }
 
@@ -68,40 +70,53 @@ export default function Countdown({
   ]
 
   return (
-    <section className={`${theme.containerClass}`}>
-      <div className={`${theme.wrapperClass} `}>
-        {/* Título de la sección */}
-        {data.title && (
-          <div className={`${theme.wrapperTitleClass}`}>
-            <p className={`${theme.titleClass}`}>
+    <section className={`${theme.componentContainer} `}>
+
+      <div className={`${theme.headerContainer} `}>
+
+        <p className={`${theme.headerTitleItem}`}
+          >Cada dia mas cerca del gran dia.
+        </p>
+
+      </div>
+
+
+      <div className={`${theme.bgContentContainer} `}>
+
+        <div className={`${theme.contentContainer} `}>
+          {/* Título de la sección */}
+          {data.title && (
+
+            <p className={`${theme.contentTitleItem}`}>
               {data.title}
             </p>
-          </div>
-        )}
 
-        {/* Tarjetas de tiempo */}
-        <div className={`${theme.gridClass} items-center`}>
-          {timeBlocks.map((block, index) => (
-            <React.Fragment key={index}>
-              <div>
-                <div className={`${theme.cardClass}`}>
-                  <span className={`${theme.numberClass}`}>
-                    {String(block.value).padStart(2, '0')}
-                  </span>
-                  <span className={`${theme.labelClass}`}>
-                    {block.label}
-                  </span>
+          )}
+          {/* Tarjetas de tiempo */}
+          <div className={`${theme.contentDateContainer}`}>
+            {timeBlocks.map((block, index) => (
+              <React.Fragment key={index}>
+                <div>
+                  <div className={`${theme.contentDateContainerboxes}`}>
+                    <span className={`${theme.contentDateNumbersItem}`}>
+                      {String(block.value).padStart(2, '0')}
+                    </span>
+                    <span className={`${theme.contentDateNumbersLabelItem}`}>
+                      {block.label}
+                    </span>
+                  </div>
                 </div>
-              </div>
-
-              {/* Separador de dos puntos (se muestra en todos menos en el último bloque) */}
-              {index < timeBlocks.length - 1 && (
-                <span className={`${theme.separatorClass}`}>:</span>
-              )}
-            </React.Fragment>
-          ))}
+                {/* Separador de dos puntos (se muestra en todos menos en el último bloque) */}
+                {index < timeBlocks.length - 1 && (
+                  <span className={`${theme.contentDateSeparetorItem}`}>:</span>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
         </div>
       </div>
+
+
     </section>
   )
 

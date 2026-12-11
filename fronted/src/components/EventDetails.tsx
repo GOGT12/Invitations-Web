@@ -3,13 +3,15 @@ import { MapPin, Clock, Calendar, ExternalLink } from 'lucide-react'
 export interface EventTheme {
 
   containerClass: string
-  wrapperClass: string
+  bodyClass: string
+  contentClass: string
+  contentBgClass: string
+
   titleClass: string
   gridClass: string
   singleGridClass: string
   multiGridClass: string
   cardClass: string
-  wrapperCard: string
   cardTitleClass: string
   infoContainerClass: string
   infoRowClass: string
@@ -17,6 +19,7 @@ export interface EventTheme {
   locationNameClass: string
   addressClass: string
   buttonClass: string
+  buttonText: string
 
 }
 
@@ -48,61 +51,62 @@ export default function EventDetails({
 
   return (
     <section className={theme.containerClass}>
-      <div className={theme.wrapperClass}>
 
+      <div className={theme.bodyClass}>
         {/* Título de la sección */}
-        {data.sectionTitle && (
-          <p className={theme.titleClass}>
-            {data.sectionTitle}
-          </p>
-        )}
+          {data.sectionTitle && (
+            <p className={theme.titleClass}>
+              {data.sectionTitle}
+            </p>
+          )}
 
-        {/* Tarjetas dinámicas */}
-        <div className={`${theme.gridClass} ${gridLayout}`}>
-          {data.events.map((event) => (
-            <div key={event.id} className={theme.cardClass}>
-              <div className={theme.wrapperCard}>
-                <div>
-                  {/* Título del evento (Ej: Ceremonia / Recepción) */}
-                  <h3 className={theme.cardTitleClass}>
-                    {event.title}
-                  </h3>
-                  {/* Hora, Fecha y Dirección */}
-                  <div className={theme.infoContainerClass}>
-                    <div className={theme.infoRowClass}>
-                      <Clock className={theme.iconClass} />
-                      <span>{event.time}</span>
-                    </div>
-                    {event.date && (
+        <div className={theme.contentClass}>
+
+          <div className={theme.contentBgClass} />
+          
+          {/* Tarjetas dinámicas */}
+          <div className={`${theme.gridClass} ${gridLayout}`}>
+            {data.events.map((event) => (
+              <div key={event.id} className={theme.cardClass}>
+                    {/* Título del evento (Ej: Ceremonia / Recepción) */}
+                    <p className={theme.cardTitleClass}>
+                      {event.title}
+                    </p>
+                    {/* Hora, Fecha y Dirección */}
+                    <div className={theme.infoContainerClass}>
                       <div className={theme.infoRowClass}>
-                        <Calendar className={theme.iconClass} />
-                        <span>{event.date}</span>
+                        <Clock className={theme.iconClass} />
+                        <span>{event.time}</span>
                       </div>
-                    )}
-                    <div className={theme.infoRowClass}>
-                      <MapPin className={`${theme.iconClass}`} />
-                      <div>
-                        <p className={theme.locationNameClass}>{event.locationName}</p>
-                        <p className={theme.addressClass}>{}</p>
+                      {event.date && (
+                        <div className={theme.infoRowClass}>
+                          <Calendar className={theme.iconClass} />
+                          <span>{event.date}</span>
+                        </div>
+                      )}
+                      <div className={theme.infoRowClass}>
+                        <MapPin className={`${theme.iconClass}`} />
+                        <div>
+                          <p className={theme.locationNameClass}>{event.locationName}</p>
+                          <p className={theme.addressClass}>{}</p>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                    <button
+                        className={theme.buttonClass}
+                      >
+                        <a
+                          href={event.mapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span className={theme.buttonText}>Ver ubicación</span>
+                        </a>
+                      </button>
                 </div>
-                {/* Botón para abrir el mapa */}
-                <a
-                  href={event.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={theme.buttonClass}
-                >
-                  <span>Ver ubicación</span>
-                  
-                </a>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-
       </div>
     </section>
   )

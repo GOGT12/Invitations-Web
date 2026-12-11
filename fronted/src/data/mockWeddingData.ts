@@ -2,6 +2,7 @@
 import { classicChampagne } from '../theme/palettes'
 
 export const mockWeddingData = {
+
   id: 'boda-123',
   slug: 'carlos-y-sofia',
   template: 'classic',
@@ -10,18 +11,22 @@ export const mockWeddingData = {
 
   // Datos para HeroSection
   hero: {
-    subtitle: '',
-    groom: 'Gabriel',
-    bride: 'Evelyn',
+    subtitle: '¡Nos casamos!',
+    groom: 'Alejandro',
+    bride: 'Eilian',
     date: '20.11.26',
-    message: 'El amor es paciente, es bondadoso. No es envidioso ni jactancioso, no se envanece',
+    message: `
+
+      El amor es paciente, es bondadoso. El amor no es envidioso ni presumido ni orgulloso
+
+      `,
     imageSrc: '',
   },
 
   // Datos para Countdown
   countdown: {
-    targetDate: '2026-11-20T18:00:00', // Fecha y hora exactas del evento
-    title: 'Faltan Solo',
+    targetDate: '2026-12-20T18:00:00', // Fecha y hora exactas del evento
+    title: 'Faltan',
     finishedMessage: '¡Llegó el gran día!', // Mensaje al completar el conteo
   },
 
@@ -29,11 +34,11 @@ export const mockWeddingData = {
 
   // Datos para EventDetails (usando tu estructura EventDetail[])
   events: {
-    sectionTitle: 'Ceremonia y Recepcion',
+    sectionTitle: 'Ceremonia\ny\nRecepción',
     events: [
       {
         id: 'ceremony',
-        title: 'Ceremonia Religiosa',
+        title: 'Ceremonia',
         time: '18:00 hrs',
         date: 'Sábado, 20 de Noviembre de 2026',
         locationName: 'Iglesia San Francisco de Sales',
@@ -42,7 +47,7 @@ export const mockWeddingData = {
       },
       {
         id: 'party',
-        title: 'Fiesta & Recepción',
+        title: 'Recepción',
         time: '19:30 hrs',
         date: 'Sábado, 20 de Noviembre de 2026',
         locationName: 'Casona Las Condes',
@@ -55,8 +60,8 @@ export const mockWeddingData = {
 
   // Datos para RSVP
   rsvp: {
-    title: 'Confirmación de Asistencia',
-    subtitle: 'Veni a celebrar con nosotros o pudrete, junto a apocalipsis, sape',
+    title: 'Confirmación de asistencia',
+    subtitle: 'Tu presencia hara que este dia sea aun mas especial. Nos encantaria compartir contigo este momento inolvidable.',
     deadlineText: 'Por favor confirmar antes del 1 de Octubre de 2026',
     onSubmit: (data: any) => {
       console.log('Datos de RSVP enviados (Mock):', data)
@@ -65,10 +70,11 @@ export const mockWeddingData = {
   },
 
 
-  // Datos para Gallery
+  //////////////  GALLERY  ///////////////////
+
   gallery: {
     sectionTitle: 'Nuestros Momentos',
-    subtitle: '',
+    subtitle: 'Cada historia de amor tiene momentos unicos. Hoy queremos compartir contigo los momentos mas romanticos de nuestra vida.',
     photos: [
       {
         id: 'photo-1',
@@ -103,29 +109,31 @@ export const mockWeddingData = {
     ],
   },
 
+
   // Datos para DressCode
   dressCode: {
     sectionTitle: 'Código de Vestimenta',
-    dressCodeType: 'Etiqueta',
+    dressCodeType: '',
     description: 'Agradecemos asistir de traje para los hombres, y vestido para las mujeres.',
-    colorPalette: ['#FAF8F5', '#C5A059', '#6E5D4F', '#2C3E50'], // Marfil, Dorado, Avellana, Azul Noche
+    colorPalette: ['#C5A059', '#6E5D4F', '#2C3E50'], // Marfil, Dorado, Avellana, Azul Noche
     warningNote: 'Reservamos el color blanco exclusivamente para la novia.',
   },
 
+  //////////////////  CALENDAR  //////////////////
 
   // Datos para AddToCalendar
   addToCalendar: {
       title: 'Boda de Carlos & Sofía',
       description: 'Acompáñanos a celebrar nuestra ceremonia y gran fiesta.',
       location: 'Casona Las Condes, Santiago, Chile',
-      startDate: '2026-11-18T18:00:00',
-      endDate: '2026-11-20T04:00:00',
+      startDate: '2026-12-15T18:00:00',
+      endDate: '2026-11-22T04:00:00',
   },
 
 
   // Datos para Itinerary
   itinerary: {
-    sectionTitle: 'Cronograma',
+    sectionTitle: 'Programa de nuestra boda',
     subtitle: 'Así viviremos cada momento de nuestra celebración',
     items: [
       {
@@ -135,29 +143,39 @@ export const mockWeddingData = {
         description: '',
         iconType: 'ceremony',
       },
+
       {
         id: '2',
+        time: '19:00 hrs',
+        title: 'Entrada de Novios',
+        description: '',
+        iconType: 'x',
+      },
+
+      {
+        id: '3',
         time: '19:30 hrs',
         title: 'Cóctel de Bienvenida',
         description: '',
         iconType: 'coctel',
       },
       {
-        id: '3',
+        id: '4',
         time: '21:00 hrs',
         title: 'Cena & Brindis',
         description: '',
         iconType: 'dinner',
       },
       {
-        id: '4',
+        id: '5',
         time: '23:00 hrs',
         title: 'Fiesta & Baile',
         description: '',
         iconType: 'party',
       },
+
       {
-        id: '5',
+        id: '6',
         time: '02:00 hrs',
         title: 'Trasnoche & Cierre',
         description: '',
@@ -169,8 +187,7 @@ export const mockWeddingData = {
   // Datos para Gifts
   gifts: {
     sectionTitle: 'Mesa de Regalos',
-    subtitle: 'Tu presencia es nuestro mejor regalo',
-    message: 'Si deseas hacernos un presente, puedes realizar una transferencia o regalarnos un sobre el día del evento.',
+    message: 'Tu presencia es nuestro mejor regalo. Si deseas hacernos un presente, puedes realizar una transferencia o regalarnos un sobre el día del evento.',
     bankDetails: {
       bankName: 'Banco de Chile',
       accountType: 'Cuenta Corriente',

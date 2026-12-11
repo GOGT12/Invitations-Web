@@ -5,11 +5,9 @@ export interface PhotoSharingTheme {
 
   containerClass: string
   wrapperClass: string
-  iconContainerClass: string
-  iconClass: string
   titleClass: string
   subtitleClass: string
-  descriptionClass: string
+  photoSharingHeaderMessage: string
   cardClass: string
   buttonAlbumClass: string
   albumHelperTextClass: string
@@ -45,16 +43,11 @@ export default function PhotoSharing({
     <section className={`${theme.containerClass}`}>
       <div className={`${theme.wrapperClass}`}>
 
-        {/* Icono superior */}
-        <div className="flex justify-center mb-4">
-          <div className={`${theme.iconContainerClass}`}>
-            <Camera className={`${theme.iconClass}`} />
-          </div>
-        </div>
+
 
         <h2 className={`${theme.titleClass}`}>{data.sectionTitle}</h2>
         {data.subtitle && <p className={`${theme.subtitleClass}`}>{data.subtitle}</p>}
-        <p className={`${theme.descriptionClass}`}>
+        <p className={`${theme.photoSharingHeaderMessage}`}>
           {data.description}
         </p>
 

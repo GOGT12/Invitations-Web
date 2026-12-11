@@ -3,14 +3,15 @@ import { Gift, Copy, Check, ExternalLink, Mail, CreditCard } from 'lucide-react'
 
 
 export interface GiftsTheme {
+
   containerClass: string
-  wrapperClass: string
+  body: string
+
   xButtonClass: string
 
   iconContainerClass: string
   iconClass: string
   titleClass: string
-  subtitleClass: string
   messageClass: string
   gridContainerClass: string
   bankCardClass: string
@@ -34,9 +35,8 @@ export interface GiftsTheme {
   externalRegistryTextClass: string
   externalRegistryIconClass: string
 
-
-  imigeClass: string
-  wrapperImageClass: string
+  imageContainer: string
+  giftsImage: string
 }
 
 
@@ -96,20 +96,23 @@ export default function Gifts({
 
   return (
     <section className={`${theme.containerClass}`}>
-      <div className={`${theme.wrapperClass}`}>
+      <div className={`${theme.body}`}>
 
-        {/* Icono + Título */}
-        <div className="flex justify-center mb-4">
-          <div className={`${theme.iconContainerClass}`}>
+        <p className={`${theme.titleClass}`}>
+          {data.sectionTitle}
+        </p>
 
-          </div>
-        </div>
-
-        <p className={`${theme.titleClass}`}>{data.sectionTitle}</p>
-        <p className={`${theme.subtitleClass}`}>{data.subtitle}</p>
         <p className={`${theme.messageClass}`}>
           {data.message}
         </p>
+
+        <div
+          className={`${theme.imageContainer}`}
+          onClick={()=>handleIsOpen()}
+        >
+          <img src="/svg/gift.svg" className={`${theme.giftsImage}`} alt="" />
+        </div>
+
 
         {isOpen ? (
 
@@ -174,14 +177,7 @@ export default function Gifts({
 
         ) : (
 
-          <div
-            className={`${theme.imigeClass}`}
-            onClick={()=>handleIsOpen()}
-          >
-            <div className={`${theme.wrapperImageClass}`}>
-              <span></span>
-            </div>
-          </div>
+          ''
         )}
 
       </div>

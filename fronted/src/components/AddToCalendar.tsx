@@ -11,18 +11,25 @@ export interface AddToCalendarData {
 }
 
 export interface AddToCalendarTheme {
-  containerClass: string
-  wrapperClass: string
-  calendarCardClass: string
-  wrapperCalendarCardClass: string
-  headerMonthClass: string
 
-  gridWeekDaysClass: string
-  gridHeaderClass: string
-  gridDaysClass: string
+  componentContainer: string
+  headerContainer: string
+  headerTitleText: string
+  headerMessageText: string
+  bgContentContainer: string
+  contentContainer: string
+  contentMonthText: string
+  contentCalendarContainer: string
+  contentCalendarWeekDaysContainer: string
+  contentCalendarWeekDaysText: string
+  contentCalendarDaysContainer: string
+  contentCalendarDaysDayContainer: string
+  contentCalendarDaysDayText: string
+  contentCalendarDaysWeddingDayContainer: string
+  contentCalendarDaysWeddingDayText: string
 
-  dayCellClass: string
-  activeWeddingDayClass: string
+
+  buttonSection: string
   buttonClass: string
 }
 
@@ -98,59 +105,80 @@ export default function AddToCalendar({ data, theme }: AddToCalendarProps) {
   }
 
   return (
-    <section className={`${theme.containerClass}`}>
-      <div className={`${theme.wrapperClass}`}>
+    <section className={`${theme.componentContainer}`}>
 
-      
+        <div className={` ${theme.headerContainer}`}>
+          <p
+            className={`${theme.headerTitleText}`}
+          >Agenda el gran dia.
+          </p>
+        </div>
+
+
 
         {/* Tarjeta del Mini Calendario */}
-        <div className={`${theme.calendarCardClass}`}>
+        <div className={`${theme.bgContentContainer}`}>
 
-          <div className={`${theme.wrapperCalendarCardClass}`}>
+          <div className={` ${theme.contentContainer} `}>
+
             {/* Encabezado del Mes / Año */}
-            <div className={`${theme.headerMonthClass}`}>
-              <span className="">
-                {monthNames[monthIndex]} {year}
-              </span>
-            </div>
-            {/* Días de la semana (Do, Lu, Ma...) */}
-            <div className={`${theme.gridWeekDaysClass}`}>
-              {weekDays.map((day) => (
-                <span key={day} className={`${theme.gridHeaderClass}`}>
-                  {day}
-                </span>
-              ))}
-            </div>
-            {/* Grid de días numéricos */}
-            <div className={`${theme.gridDaysClass}`}>
-              {/* Celdas vacías previas */}
-              {emptySlots.map((_, i) => (
-                <div key={`empty-${i}`} className="" />
-              ))}
-              {/* Días del mes */}
-              {daysArray.map((day) => {
-                const isWeddingDay = day === weddingDay
-                return (
-                  <div key={day} className="flex items-center justify-center h-9 w-9 mx-auto">
-                    <span
-                      className={`  transition-all duration-300  ${
-                        isWeddingDay
-                          ? theme.activeWeddingDayClass
-                          : theme.dayCellClass
-                      }`}
-                    >
-                      {day}
-                    </span>
-                  </div>
-                )
-              })}
+            <p className={` ${theme.contentMonthText} `}>
+              {monthNames[monthIndex]} {year}
+            </p>
+
+
+            <div className={` ${theme.contentCalendarContainer}`}> {/*`bg-white rounded-xl relative'*/}
+
+              {/* Días de la semana (Do, Lu, Ma...) */}
+              <div className={`${theme.contentCalendarWeekDaysContainer} `}>
+                {weekDays.map((day) => (
+                  <p key={day} className={`${theme.contentCalendarWeekDaysText}`}>
+                    {day}
+                  </p>
+                ))}
+              </div>
+
+              {/* Grid de días numéricos */}
+              <div className={` ${theme.contentCalendarDaysContainer} `}>
+                {/* Celdas vacías previas */}
+                {emptySlots.map((_, i) => (
+                  <div key={`empty-${i}`} className=" " />
+                ))}
+
+                {/* Días del mes */}
+                {daysArray.map((day) => {
+                  const isWeddingDay = day === weddingDay
+                  return (
+                    <div key={day} className={` ${theme.contentCalendarDaysDayContainer} `}>
+
+                      {isWeddingDay ? (
+                        <div className={` ${theme.contentCalendarDaysWeddingDayContainer} `}>
+                          <p className={` ${theme.contentCalendarDaysWeddingDayText} `}
+                          >
+                            {day}
+                          </p>
+                        </div>
+
+
+                      ) : (
+                        <p
+                          className={` ${theme.contentCalendarDaysDayText} `}
+                        >
+                          {day}
+                        </p>
+                      )}
+
+                    </div>
+                  )
+                })}
+
+              </div>
             </div>
           </div>
-
         </div>
 
         {/* Botones para agregar a Calendarios */}
-        <div className="flex flex-col sm:flex-row gap-3 mt-6 w-full max-w-sm justify-center">
+        <div className={` ${theme.buttonSection}`}>
           <a
             href={getGoogleCalendarUrl()}
             target="_blank"
@@ -170,7 +198,6 @@ export default function AddToCalendar({ data, theme }: AddToCalendarProps) {
           </button>
         </div>
 
-      </div>
     </section>
   )
 }

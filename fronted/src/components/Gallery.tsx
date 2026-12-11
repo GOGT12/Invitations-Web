@@ -10,7 +10,6 @@ export interface GalleryTheme {
   carouselContainerClass: string
   carouselTrackClass: string
   cardClass: string
-  wrapperCardClass: string
   imageContainerClass: string
   imageClass: string
   captionContainerClass: string
@@ -34,6 +33,8 @@ export interface GalleryProps {
   data: GalleryData
   theme: GalleryTheme
 }
+
+
 
 export default function Gallery({
   data,
@@ -78,9 +79,10 @@ export default function Gallery({
 
   if (!data.photos || totalPhotos === 0) return null
 
+
+
   return (
     <section className={`${theme.containerClass}`}>
-      <div className={`${theme.wrapperClass}`}>
 
         {/* Título de la sección */}
         <div className={`${theme.headerContainerClass}`}>
@@ -90,7 +92,7 @@ export default function Gallery({
 
         {/* Contenedor 3D del Carrusel */}
         <div
-          className={`relative flex items-center justify-center overflow-hidden [perspective:1200px] ${theme.carouselContainerClass}`}
+          className={`  ${theme.carouselContainerClass}`}
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
@@ -99,14 +101,14 @@ export default function Gallery({
           {/* Botón Izquierda */}
           <button
             onClick={prevSlide}
-            className={`absolute z-30 ${theme.arrowButtonClass} left-2 md:left-4`}
+            className={` ${theme.arrowButtonClass} left-4 md:left-4/`}
             aria-label="Anterior"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
 
           {/* Pista del Carrusel 3D */}
-          <div className={`flex items-center justify-center w-full py-10 transition-transform duration-700 ease-out ${theme.carouselTrackClass}`}>
+          <div className={` ${theme.carouselTrackClass}`}>
             {data.photos.map((photo, index) => {
               // Calcular la distancia relativa respecto al índice actual para el efecto 3D circular
               let offset = (index - currentIndex + totalPhotos) % totalPhotos
@@ -115,33 +117,41 @@ export default function Gallery({
               }
 
               const isCenter = offset === 0
-              const isAdjacent = Math.abs(offset) === 1
+              const isVisible = Math.abs(offset) <= 1 // Mostrar solo las tarjetas central y laterales
 
-              // Clases dinámicas de profundidad 3D y escala para las tarjetas laterales vs central
-              let transformStyles = "opacity-0 pointer-events-none scale-75 translate-x-0 z-0"
-              if (isCenter) {
-                transformStyles = "opacity-100 z-20 scale-100 translate-x-0 rotate-y-0 shadow-2xl"
-              } else if (offset === -1) {
-                transformStyles = "opacity-75 z-10 scale-85 -translate-x-12 md:-translate-x-28 -rotate-y-6 brightness-90 cursor-pointer hover:opacity-90"
-              } else if (offset === 1) {
-                transformStyles = "opacity-75 z-10 scale-85 translate-x-12 md:translate-x-28 rotate-y-6 brightness-90 cursor-pointer hover:opacity-90"
-              }
+              const x = offset * 155
+              const rotation = offset * 50
+              const z = -Math.abs(offset) * 145
+              const scale = isCenter ? 1 : 0.9
+
+
 
               return (
                 <div
                   key={photo.id}
                   onClick={() => setCurrentIndex(index)}
-                  className={`absolute transition-all duration-500 ease-out transform-gpu cursor-pointer ${theme.cardClass} ${transformStyles}`}
+                  className={` ${theme.cardClass}`}
                   style={{
-                    filter: isCenter ? 'none' : 'blur(0.5px)',
+
+                    transform: `
+                      translate(-50%, -50%)
+                      translateX(${x}vw)
+                      rotateY(${rotation}deg)
+                      translateZ(${z}vw)
+                      scale(${scale})
+                    `,
+                    opacity: isVisible ? 1 : 0,
+                    zIndex: isCenter ? 20 : 10,
+                    transition: 'all 500ms ease',
+                    pointerEvents: isVisible ? 'auto' : 'none',
+
                   }}
                 >
-                  <div className={`${theme.wrapperCardClass} h-full flex flex-col`}>
-                    <div className={`${theme.imageContainerClass} flex-grow`}>
+                    <div className={`${theme.imageContainerClass} `}>
                       <img
                         src={photo.url}
                         alt={photo.caption || 'Foto de la pareja'}
-                        className={`w-full h-full object-cover ${theme.imageClass}`}
+                        className={` ${theme.imageClass}`}
                         loading="lazy"
                       />
                     </div>
@@ -152,7 +162,6 @@ export default function Gallery({
                         </p>
                       </div>
                     )}
-                  </div>
                 </div>
               )
             })}
@@ -161,7 +170,7 @@ export default function Gallery({
           {/* Botón Derecha */}
           <button
             onClick={nextSlide}
-            className={`absolute z-30 ${theme.arrowButtonClass} right-2 md:right-4`}
+            className={` ${theme.arrowButtonClass} right-4`}
             aria-label="Siguiente"
           >
             <ChevronRight className="w-4 h-4" />
@@ -169,7 +178,7 @@ export default function Gallery({
         </div>
 
         {/* Indicadores de Puntos (Dots) para navegación visual rápida */}
-        <div className="flex justify-center items-center gap-2 mt-6">
+        <div className="flex justify-center items-center gap-2 mt-1">
           {data.photos.map((_, idx) => (
             <button
               key={idx}
@@ -181,8 +190,6 @@ export default function Gallery({
             />
           ))}
         </div>
-
-      </div>
     </section>
   )
 }

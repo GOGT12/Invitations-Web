@@ -3,6 +3,7 @@ import { Clock, Church, Heart, GlassWater, Utensils, Music, Sparkles, Camera } f
 
 
 
+
 export interface ItineraryTheme {
   containerClass: string
   wrapperClass: string
@@ -54,12 +55,12 @@ export default function Itinerary({
 
   // Mapeo opcional de iconos populares para las actividades
   const iconMap: Record<string, React.ReactNode> = {
-    ceremony: <Church className={`${theme.nodeIconClass}`} />,
-    coctel: <GlassWater className={`${theme.nodeIconClass}`} />,
-    dinner: <Utensils className={`${theme.nodeIconClass}`} />,
-    party: <Music className={`${theme.nodeIconClass}`} />,
+    ceremony: <img src='/public/svg/rings.svg' className={`${theme.nodeIconClass}`} />,
+    coctel: <img src='/public/svg/arch.svg' className={`${theme.nodeIconClass}`} />,
+    dinner: <img src='/public/svg/cutlery.svg' className={`${theme.nodeIconClass}`} />,
+    party: <img src='/public/svg/weddingParty.svg' className={`${theme.nodeIconClass}`} />,
     photos: <Camera className={`${theme.nodeIconClass}`} />,
-    default: <Sparkles className={`${theme.nodeIconClass}`} />,
+    default: <img src='/public/svg/fireworks.svg' className={`${theme.nodeIconClass}`} />,
   }
   return (
     <section className={`${theme.containerClass}`}>
@@ -99,7 +100,7 @@ export default function Itinerary({
                       <div className={`${theme.wrapperCardClass}`}>
                         {/* Hora */}
                         <div className={`${theme.timeBadgeClass}`}>
-                          
+
                           <span className={`${theme.timeIconText}`}>{item.time}</span>
                         </div>
                         {/* Título de la actividad */}
